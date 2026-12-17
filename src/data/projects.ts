@@ -1650,6 +1650,63 @@ const healerML: Project = {
   ],
 };
 
+const repsBeforeApps: Project = {
+  slug: "reps-before-apps",
+  title: "Reps Before Apps",
+  tagline:
+    "An iPhone app that turns bodyweight exercises into time on the apps you choose to block.",
+  year: "2026",
+  role: "Product design, mobile engineering and computer vision",
+  status: "in-progress",
+  domain: "Computer Vision · Digital Wellbeing",
+  accent: ["#c4a1ff", "#dbfa72"],
+  cover: {
+    src: "/projects/reps-before-apps.jpg",
+    alt: "Reps Before Apps showing the squat picker, time bank and emergency unlock screen.",
+    caption:
+      "Choose a movement, earn time, or borrow a few minutes for something urgent. Each person sets their own exchange rate.",
+    width: 1440,
+    height: 900,
+  },
+  summary:
+    "I built Reps Before Apps around a familiar reflex. You open Instagram without thinking, and suddenly ten minutes are gone. The app puts a choice at that moment. You can spend time you’ve already earned, do a short set, or borrow a few minutes and pay them back later.",
+  stack: [
+    "React", "TypeScript", "Capacitor", "Swift", "MediaPipe Pose Landmarker",
+    "FamilyControls", "ManagedSettings", "DeviceActivity", "Firebase Auth",
+    "Cloud Firestore", "ElevenLabs",
+  ],
+  metrics: [
+    { value: "9", label: "Camera-tracked exercises" },
+    { value: "3", label: "Interface languages" },
+    { value: "74", label: "English coaching clips" },
+    { value: "24", label: "iOS TestFlight build" },
+  ],
+  sections: [
+    {
+      heading: "What should eight squats be worth?",
+      body: [
+        "If someone chooses ten squats for five minutes and stops after eight, they’ve earned four minutes. I made partial sets count and kept the balance in whole seconds so the user can see exactly what each set earned.",
+        "For urgent access, the app shows the cost before the user borrows time. A five-minute emergency pass from an empty bank leaves a five-minute debt. The next workout pays that down first.",
+      ],
+    },
+    {
+      heading: "Why one leg disappeared",
+      body: [
+        "A tester could do donkey kicks on both sides and get credit for only one leg. The counter required a visible ankle, even when the camera could clearly see the hip and knee. I reproduced the failure by reducing the visibility of the far ankle in a synthetic movement sequence.",
+        "I changed the counter to track each leg independently and use the ankle when visible. For fire hydrants I added a torso reference when the hips overlap in the image. For dead bugs I used the opposite elbow to follow the arm when the wrist leaves view.",
+        "All three regression sequences passed after the changes. The next test is to compare the count against a human tally on real phones, recording missed reps and double counts separately. One of each can hide behind a perfect total.",
+      ],
+    },
+    {
+      heading: "Keeping the clock running when the app closes",
+      body: [
+        "The hardest part of an unlock happens after the user leaves the app. I connected the React interface to native Screen Time extensions through Capacitor. The extensions share the time bank, apply a timed pass and restore restrictions when it expires. A receipt lets the app reconcile the debit once when it reopens.",
+        "Pose estimation runs on the device. A separate, opt-in video workflow is in development for evaluating difficult movements. The live counter still uses MediaPipe landmarks and exercise-specific rules.",
+      ],
+    },
+  ],
+};
+
 export const projects: Project[] = [
   usport,
   agentGym,
@@ -1659,6 +1716,7 @@ export const projects: Project[] = [
   twoTowers,
   jailbreak,
   onpace,
+  repsBeforeApps,
 ];
 
 export function getProject(slug: string): Project | undefined {
