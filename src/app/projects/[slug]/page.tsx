@@ -69,6 +69,15 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </p>
         </Reveal>
 
+        {project.guide && (
+          <div className="mt-7 flex flex-wrap items-center gap-6">
+            <Link href={project.guide} className="rounded-full bg-flux-400 px-5 py-3 font-semibold text-ink-950 hover:bg-flux-500">
+              Read the full guide →
+            </Link>
+            {project.links?.[0] && <a className="text-mist-200 underline underline-offset-4" href={project.links[0].href}>{project.links[0].label} ↗</a>}
+          </div>
+        )}
+
         {project.cover && (
           <Reveal delay={0.1} className="mt-12">
             <DiagramFigure data={project.cover} />

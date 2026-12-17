@@ -86,6 +86,7 @@ export type Project = {
   tables?: ResultsTable[];
   gallery?: Gallery[];
   team?: string[];
+  guide?: string;
   links?: { label: string; href: string }[];
 };
 
@@ -1650,6 +1651,68 @@ const healerML: Project = {
   ],
 };
 
+const codingBird: Project = {
+  slug: "coding-bird",
+  title: "Coding Bird",
+  tagline: "A VS Code agent that reads a repository, proposes edits and runs tests using a model on your own machine.",
+  year: "2026",
+  role: "Creator · Extension engineering",
+  status: "shipped",
+  domain: "AI developer tools",
+  accent: ["#16b7ff", "#42ebdc"],
+  guide: "/guides/coding-bird/",
+  stack: ["TypeScript", "VS Code API", "Ollama", "llama.cpp", "Node.js", "Vitest"],
+  cover: {
+    src: "/projects/coding-bird-command-approval.png",
+    width: 1920, height: 920,
+    alt: "Coding Bird asks to run npm test beside the updated cart calculation in VS Code",
+    caption: "After adding validation and a test file, the agent waits for permission to run npm test in Ask first mode.",
+  },
+  summary: "I built Coding Bird to see how much of my daily coding workflow I could run locally. With a downloaded model, I can work offline without a per-token bill. The tradeoff is that the model, its context and the rest of my development tools share a finite amount of memory.",
+  metrics: [
+    { value: "187", label: "Unit tests passed", detail: "Version 0.1.4 build" },
+    { value: "11", label: "Integration tests passed", detail: "Packaged VSIX in VS Code" },
+    { value: "4", label: "Permission modes", detail: "Read only through Auto" },
+    { value: "50", label: "Chats per workspace", detail: "Stored in VS Code workspace state" },
+  ],
+  sections: [
+    { heading: "From a failing test to a working fix", body: [
+      "I asked a local Nemotron model to reject negative and nonfinite prices and quantities in a shopping cart. It modified the calculation and wrote five Node tests. The first run failed because it imported the assertions incorrectly. Coding Bird returned the error to the model, which corrected the imports. All five tests passed on the next successful run.",
+      "That small failure illustrates why command output matters. A plausible patch is only a proposal until a check exercises it.",
+    ] },
+    { heading: "Keeping the developer in control", body: [
+      "The extension host reads project instructions and Git context. A provider adapter streams responses into the chat panel. When a model requests a tool, the host checks the task intent and permission mode before executing it and returning the result.",
+      "Ask first is the default. Auto can execute shell commands without confirmation, including deletion, network access and publishing. Shell commands inherit the user’s operating system permissions. I use Read only for reviews.",
+    ] },
+    { heading: "What happens when the agent gets stuck?", body: [
+      "An interactive command once kept a session busy while the model tried different ways to answer a prompt. I added checks for repeated results and interactive failures, plus a configurable 20-minute request limit. The agent also trims large command outputs and reuses identical results to leave room in the context window.",
+    ] },
+  ],
+  tables: [{
+    heading: "Matching the model to the machine",
+    caption: "The 0.1.4 build selects a profile for local Ollama when no model is specified. Explicit user settings take precedence.",
+    columns: ["Profile", "Minimum hardware", "Model", "Context"],
+    rows: [
+      ["Lite", "8 GB RAM", "IBM Granite 3.3 2B", "4K"],
+      ["Standard", "16 GB RAM", "IBM Granite 3.3 8B", "8K"],
+      ["Pro", "32 GB Apple Silicon or 24 GB NVIDIA VRAM", "OpenAI gpt-oss 20B", "32K"],
+      ["Ultra", "128 GB Apple Silicon or 96 GB NVIDIA VRAM", "NVIDIA Nemotron 3.5 Super 120B", "32K"],
+    ],
+    footnote: "The highest matching profile wins. The 8 GB threshold is a design target. Performance on an 8 GB machine remains unverified.",
+  }],
+  gallery: [{
+    src: "/projects/coding-bird-edit-approval.png",
+    width: 1920, height: 987,
+    alt: "Proposed input validation for cart.js with Apply and Decline controls",
+    caption: "The first decision in the cart example. Review the proposed code before allowing it to change the workspace.",
+  }],
+  links: [
+    { label: "Install from VS Code Marketplace", href: "https://marketplace.visualstudio.com/items?itemName=aiengineerdev.coding-bird" },
+    { label: "Coding Bird on GitHub", href: "https://github.com/AIengineerDev/coding-bird" },
+    { label: "Watch the 15-second streaming demo", href: "/projects/coding-bird-stream.mp4" },
+  ],
+};
+
 const repsBeforeApps: Project = {
   slug: "reps-before-apps",
   title: "Reps Before Apps",
@@ -1708,6 +1771,7 @@ const repsBeforeApps: Project = {
 };
 
 export const projects: Project[] = [
+  codingBird,
   usport,
   agentGym,
   devdigest,

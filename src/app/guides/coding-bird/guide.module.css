@@ -1,0 +1,16 @@
+.copy { color: var(--color-mist-300); line-height: 1.75; overflow-wrap: anywhere; }
+.copy > * { margin-top: 1rem; }
+.copy h3 { margin-top: 2rem; font-size: 1.25rem; font-weight: 600; }
+.copy strong, .copy h3 { color: var(--color-mist-200); }
+.copy a { color: var(--color-flux-400); text-decoration: underline; text-underline-offset: 3px; }
+.copy ul, .copy ol { padding-left: 1.35rem; list-style: disc; }
+.copy ol { list-style: decimal; }
+.copy li + li { margin-top: .5rem; }
+.copy li::marker { color: var(--color-flux-400); }
+.copy blockquote { padding-left: 1rem; border-left: 3px solid var(--color-flux-500); }
+.copy table, .copy pre { display: block; overflow-x: auto; background: var(--color-ink-900); border: 1px solid var(--color-ink-600); border-radius: 1rem; }
+.copy pre { padding: 1rem; }
+.copy code { color: var(--color-flux-400); font-size: .91em; }
+.copy th, .copy td { padding: .85rem; min-width: 8rem; text-align: left; vertical-align: top; font-size: .95rem; line-height: 1.5; overflow-wrap: normal; }
+.copy td { border-top: 1px solid var(--color-ink-600); }
+.copy th { background: var(--color-ink-800); color: var(--color-mist-200); }
